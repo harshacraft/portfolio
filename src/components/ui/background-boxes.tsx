@@ -14,14 +14,14 @@ export const BoxesCore = ({
   const cols = new Array(colCount).fill(1);
   let colors = [
     "#93c5fd",
-    "#f9a8d4",
-    "#86efac",
-    "#fde047",
-    "#fca5a5",
-    "#d8b4fe",
+    "#bae6fd",
+    "#99f6e4",
+    "#bfdbfe",
+    "#a5f3fc",
+    "#dbeafe",
     "#93c5fd",
-    "#a5b4fc",
-    "#c7d2fe",
+    "#93c5fd",
+    "#cffafe",
   ];
   const getRandomColor = () => {
     return colors[Math.floor(Math.random() * colors.length)];
@@ -41,7 +41,7 @@ export const BoxesCore = ({
       {rows.map((_, i) => (
         <motion.div
           key={`row` + i}
-          className="relative h-8 w-16 border-l border-indigo-100"
+          className="relative h-8 w-16 border-l border-slate-200"
         >
           {cols.map((_, j) => (
             <motion.div
@@ -53,7 +53,7 @@ export const BoxesCore = ({
                 transition: { duration: 2 },
               }}
               key={`col` + j}
-              className="relative h-8 w-16 border-t border-r border-indigo-100"
+              className="relative h-8 w-16 border-t border-r border-slate-200"
             >
               {j % 2 === 0 && i % 2 === 0 ? (
                 <svg
@@ -62,7 +62,7 @@ export const BoxesCore = ({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="pointer-events-none absolute -top-[14px] -left-[22px] h-6 w-10 stroke-[1px] text-indigo-100"
+                  className="pointer-events-none absolute -top-[14px] -left-[22px] h-6 w-10 stroke-[1px] text-slate-200"
                 >
                   <path
                     strokeLinecap="round"

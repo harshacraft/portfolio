@@ -5,15 +5,15 @@ import { EarthMock, MackMock, VelMock } from './ProjectMocks'
 
 const mocks = { earth: EarthMock, vel: VelMock, mack: MackMock }
 const accents = {
-  earth: 'from-fuchsia-500/20',
-  vel: 'from-amber-500/20',
-  mack: 'from-pink-500/20',
+  earth: 'from-sky-500/15',
+  vel: 'from-amber-500/15',
+  mack: 'from-pink-500/15',
 }
 
 function ProjectCard({ p, i }: { p: Project; i: number }) {
   const Mock = mocks[p.id]
   return (
-    <TiltCard max={4} className="rounded-[28px] border border-line bg-surface shadow-[0_-20px_60px_-24px_rgba(30,27,75,0.25)]">
+    <TiltCard max={4} className="rounded-[28px] border border-line bg-surface shadow-[0_-20px_60px_-24px_rgba(15,23,42,0.2)]">
       <div className={`absolute inset-0 -z-10 rounded-[28px] bg-gradient-to-br ${accents[p.id]} via-transparent to-transparent`} />
       <div className="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
         <div>

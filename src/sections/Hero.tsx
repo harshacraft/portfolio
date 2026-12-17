@@ -41,7 +41,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
 
           <h1 className="font-display text-[13vw] leading-[0.92] font-bold tracking-tight sm:text-7xl lg:text-[5.6rem]">
             <span className="block text-muted/80">
-              <DecryptedText text="SK" animateOn="view" sequential speed={70} scrambleColor="#6366f1" />
+              <DecryptedText text="SK" animateOn="view" sequential speed={70} scrambleColor="#2563eb" />
             </span>
             <span className="text-gradient block" aria-label={profile.firstName}>
               <DecryptedText
@@ -52,7 +52,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
                 speed={45}
                 hoverRadius={110}
                 maxIterations={8}
-                scrambleColor="#c026d3"
+                scrambleColor="#0891b2"
               />
             </span>
           </h1>
@@ -153,7 +153,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
                 frontImage={badge?.front ?? profile.photo}
                 backImage={badge?.back}
                 strapImage={badge?.strap}
-                strapColor="#4f46e5"
+                strapColor="#1e3a8a"
                 finish="glossy"
                 metal="silver"
                 size={0.56}

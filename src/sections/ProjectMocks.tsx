@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 
 function Frame({ url, children }: { url: string; children: ReactNode }) {
   return (
-    <div className="theme-dark overflow-hidden rounded-2xl border border-line-strong bg-[#100c2a] shadow-2xl shadow-indigo-900/25">
+    <div className="theme-dark overflow-hidden rounded-2xl border border-line-strong bg-[#0f172a] shadow-2xl shadow-slate-900/25">
       <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
@@ -30,7 +30,7 @@ export function EarthMock() {
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[
-            { k: 'Moisture', v: '62%', p: 62, c: '#e879f9' },
+            { k: 'Moisture', v: '62%', p: 62, c: '#38bdf8' },
             { k: 'Gauge temp', v: '34°C', p: 48, c: '#f59e0b' },
             { k: 'Devices', v: '8/8 OK', p: 100, c: '#34d399' },
           ].map(g => (
@@ -52,7 +52,7 @@ export function EarthMock() {
             {bars.map((b, i) => (
               <div
                 key={i}
-                className="flex-1 origin-bottom rounded-t bg-gradient-to-t from-fuchsia-500/40 to-fuchsia-300"
+                className="flex-1 origin-bottom rounded-t bg-gradient-to-t from-sky-500/40 to-sky-300"
                 style={{ height: `${b}%`, animation: `bar-rise 1.2s ${i * 0.05}s cubic-bezier(.22,1,.36,1) both` }}
               />
             ))}

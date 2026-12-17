@@ -13,13 +13,13 @@ export default function Ribbon() {
           tilt={-4}
           cross
           crossAngle={9}
-          crossColor="#1e1b4b"
+          crossColor="#0f172a"
           fontSize={30}
           fontWeight={700}
           letterSpacing={3}
           uppercase
           ribbon
-          ribbonColor="#4f46e5"
+          ribbonColor="#1d4ed8"
           ribbonWidth={58}
           edgeFade={0}
           draggable

@@ -167,7 +167,7 @@ export function TiltCard({ children, className, max = 7 }: { children: ReactNode
               x: gx,
               y: gy,
               opacity: sglow,
-              background: 'radial-gradient(circle, rgb(139 92 246 / 0.18), transparent 65%)',
+              background: 'radial-gradient(circle, rgb(37 99 235 / 0.1), transparent 65%)',
             }}
           />
         </div>

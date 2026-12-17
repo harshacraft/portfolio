@@ -35,7 +35,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
       <header className="fixed inset-x-0 top-3 z-40 flex justify-center px-3">
         <nav
           className={`flex w-full max-w-5xl items-center justify-between gap-2 rounded-full border px-2 py-2 transition-all duration-500 ${
-            scrolled ? 'border-line bg-bg/70 shadow-lg shadow-indigo-900/10 backdrop-blur-xl' : 'border-transparent bg-transparent'
+            scrolled ? 'border-line bg-bg/70 shadow-lg shadow-slate-900/10 backdrop-blur-xl' : 'border-transparent bg-transparent'
           }`}
         >
           <button
