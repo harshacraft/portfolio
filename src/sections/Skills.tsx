@@ -30,7 +30,7 @@ const web = [
   { node: <SiTypescript />, title: 'TypeScript', hoverColor: '#3178c6' },
   { node: <SiJavascript />, title: 'JavaScript', hoverColor: '#f7df1e' },
   { node: <SiTailwindcss />, title: 'Tailwind CSS', hoverColor: '#38bdf8' },
-  { node: <SiFramer />, title: 'Framer Motion', hoverColor: '#0f172a' },
+  { node: <SiFramer />, title: 'Framer Motion', hoverColor: 'var(--color-ink)' },
   { node: <SiHtml5 />, title: 'HTML5', hoverColor: '#e34f26' },
   { node: <SiCss />, title: 'CSS', hoverColor: '#663399' },
   { node: <SiPhp />, title: 'PHP', hoverColor: '#777bb4' },
@@ -47,8 +47,8 @@ const data = [
   { node: <SiSupabase />, title: 'Supabase', hoverColor: '#3ecf8e' },
   { node: <SiXampp />, title: 'XAMPP', hoverColor: '#fb7a24' },
   { node: <SiGit />, title: 'Git', hoverColor: '#f05032' },
-  { node: <SiGithub />, title: 'GitHub', hoverColor: '#0f172a' },
-  { node: <SiCursor />, title: 'Cursor AI', hoverColor: '#0f172a' },
+  { node: <SiGithub />, title: 'GitHub', hoverColor: 'var(--color-ink)' },
+  { node: <SiCursor />, title: 'Cursor AI', hoverColor: 'var(--color-ink)' },
   { node: <SiClaude />, title: 'Claude', hoverColor: '#d97757' },
 ]
 

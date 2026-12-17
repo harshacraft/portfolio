@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AmbientBackground, CursorRing } from '@/components/Ambient'
+import { AmbientBackground } from '@/components/Ambient'
 import Nav from '@/components/Nav'
 import CommandPalette from '@/components/CommandPalette'
 import Terminal from '@/components/Terminal'
@@ -44,10 +44,9 @@ export default function App() {
   return (
     <>
       <AmbientBackground />
-      <CursorRing />
       <Nav onOpenPalette={openPalette} />
       <main className="relative">
-        <Hero onOpenPalette={openPalette} />
+        <Hero />
         <Ribbon />
         <About />
         <Skills />

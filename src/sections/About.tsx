@@ -2,9 +2,11 @@ import { Location01Icon, Mortarboard01Icon } from '@hugeicons/core-free-icons'
 import ProfileCard from '@/components/reactbits/ProfileCard/ProfileCard'
 import { Chip, Icon, Reveal, SectionHeading } from '@/components/ui/primitives'
 import { scrollToId } from '@/lib/scroll'
+import { useTheme } from '@/lib/theme'
 import { education, profile, stats } from '@/data'
 
 export default function About() {
+  const theme = useTheme()
   return (
     <section id="about" className="relative z-10 mx-auto max-w-7xl px-5 py-24 md:py-36 lg:px-8">
       <SectionHeading index="01" eyebrow="About me" title="Who's behind the code" />
@@ -27,7 +29,7 @@ export default function About() {
             intro
             showUserInfo
             enableMobileTilt={false}
-            theme="light"
+            theme={theme}
             onContactClick={() => scrollToId('contact')}
           />
         </Reveal>

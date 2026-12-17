@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight01Icon, Download04Icon, Github01Icon, Linkedin01Icon, Mail01Icon } from '@hugeicons/core-free-icons'
-import DecryptedText from '@/components/reactbits/DecryptedText/DecryptedText'
 import { LayoutTextFlip } from '@/components/ui/layout-text-flip'
 import { Icon, Magnetic } from '@/components/ui/primitives'
 import { makeBadge } from '@/lib/badge'
@@ -12,13 +11,11 @@ const Lanyard = lazy(() => import('@/components/reactbits/Lanyard/Lanyard'))
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
+export default function Hero() {
   const [badge, setBadge] = useState<{ front: string; back: string; strap: string } | null>(null)
-  const [isMac, setIsMac] = useState(false)
 
   useEffect(() => {
     makeBadge().then(setBadge, () => {})
-    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform))
   }, [])
 
   return (
@@ -39,23 +36,15 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
             Open to internships · Chennai, India
           </motion.div>
 
-          <h1 className="font-display text-[13vw] leading-[0.92] font-bold tracking-tight sm:text-7xl lg:text-[5.6rem]">
-            <span className="block text-muted/80">
-              <DecryptedText text="SK" animateOn="view" sequential speed={70} scrambleColor="#2563eb" />
-            </span>
-            <span className="text-gradient block" aria-label={profile.firstName}>
-              <DecryptedText
-                text={profile.firstName}
-                animateOn="inViewHover"
-                sequential
-                revealDirection="start"
-                speed={45}
-                hoverRadius={110}
-                maxIterations={8}
-                scrambleColor="#0891b2"
-              />
-            </span>
-          </h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease }}
+            className="font-display text-[13vw] leading-[0.92] font-bold tracking-tight sm:text-7xl lg:text-[5.6rem]"
+          >
+            <span className="block text-muted/80">SK</span>
+            <span className="text-gradient block">{profile.firstName}</span>
+          </motion.h1>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -122,31 +111,10 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
               ))}
             </div>
           </motion.div>
-
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2 }}
-            onClick={onOpenPalette}
-            className="mt-10 hidden items-center gap-2 font-mono text-xs text-muted transition hover:text-ink md:inline-flex"
-          >
-            Press
-            <kbd className="rounded-md border border-line-strong bg-surface px-1.5 py-0.5 text-[11px] text-ink">{isMac ? '⌘' : 'Ctrl'}</kbd>
-            <kbd className="rounded-md border border-line-strong bg-surface px-1.5 py-0.5 text-[11px] text-ink">K</kbd>
-            to explore — or open the terminal
-          </motion.button>
         </div>
 
         {/* lanyard column */}
-        <div className="relative h-[560px] lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-[46%]" data-cursor="hide">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 2 }}
-            className="pointer-events-none absolute bottom-8 left-1/2 z-10 -translate-x-1/2 font-mono text-[11px] tracking-wider whitespace-nowrap text-muted"
-          >
-            ← drag, throw or click the card →
-          </motion.p>
+        <div className="relative h-[560px] lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-[46%]">
           {/* card mounts at once; the drawn badge artwork swaps in when ready (photo until then) */}
           <Suspense fallback={null}>
             <Lanyard

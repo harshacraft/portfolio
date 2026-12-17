@@ -219,3 +219,48 @@ body {
   --color-accent-2: #22d3ee;
   color: var(--color-ink);
 }
+
+/* ---------- dark mode (toggle in the nav; choice saved in localStorage) ---------- */
+.dark {
+  --color-bg: #0b1220;
+  --color-surface: #111a2e;
+  --color-surface-2: #17223a;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-ink: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #93c5fd;
+  --color-accent-2: #22d3ee;
+  color-scheme: dark;
+}
+.dark .bg-ambient .grid-faint {
+  background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+}
+.dark .bg-ambient .vignette {
+  background: radial-gradient(ellipse at center, transparent 40%, rgb(11 18 32 / 0.85) 100%);
+}
+.dark .text-gradient {
+  background-image: linear-gradient(100deg, #f8fafc 5%, #93c5fd 55%, #67e8f9 100%);
+}
+/* no per-element colour transitions while the theme flips */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+/* calm marquee strip under the hero */
+.marquee {
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}

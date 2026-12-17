@@ -9,10 +9,12 @@ import {
   Home01Icon,
   Linkedin01Icon,
   Mail01Icon,
+  Moon02Icon,
   Search01Icon,
 } from '@hugeicons/core-free-icons'
 import { Icon } from '@/components/ui/primitives'
 import { lockScroll, scrollToId } from '@/lib/scroll'
+import { toggleTheme } from '@/lib/theme'
 import { profile, sections } from '@/data'
 
 type Action = { id: string; label: string; group: string; icon: typeof Home01Icon; hint?: string; run: () => void }
@@ -39,6 +41,7 @@ export default function CommandPalette({
         icon: Home01Icon,
         run: () => scrollToId(s.id),
       })),
+      { id: 'theme', label: 'Toggle light / dark mode', group: 'Settings', icon: Moon02Icon, run: toggleTheme },
       { id: 'term', label: 'Open terminal', group: 'Fun', icon: ComputerTerminal01Icon, hint: '~$', run: onOpenTerminal },
       {
         id: 'copy',

@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useSpring } from 'motion/react'
-import { CommandIcon } from '@hugeicons/core-free-icons'
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
+import { CommandIcon, Moon02Icon, Sun03Icon } from '@hugeicons/core-free-icons'
 import { Icon } from '@/components/ui/primitives'
 import { scrollToId } from '@/lib/scroll'
+import { toggleTheme, useTheme } from '@/lib/theme'
 import { profile, sections } from '@/data'
 
 export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
+  const theme = useTheme()
   const { scrollYProgress } = useScroll()
   const bar = useSpring(scrollYProgress, { stiffness: 140, damping: 30 })
 
@@ -70,6 +72,25 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           </ul>
 
           <div className="flex items-center gap-1.5">
+            <button
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition hover:border-line-strong hover:text-ink"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  initial={{ opacity: 0, rotate: -60, scale: 0.6 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 60, scale: 0.6 }}
+                  transition={{ duration: 0.2 }}
+                  className="grid place-items-center"
+                >
+                  <Icon icon={theme === 'dark' ? Sun03Icon : Moon02Icon} size={16} />
+                </motion.span>
+              </AnimatePresence>
+            </button>
             <button
               onClick={onOpenPalette}
               aria-label="Open command menu"
