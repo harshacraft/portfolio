@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-bg: #07070b;
+  --color-surface: #0f0f15;
+  --color-surface-2: #16161e;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-ink: #ededf2;
+  --color-muted: #8f8f9d;
+  --color-accent: #8b5cf6;
+  --color-accent-soft: #a78bfa;
+  --color-accent-2: #22d3ee;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.45);
+  color: #fff;
+}
+
+/* in the base layer so utilities like outline-none can still override it */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------- ambient background ---------- */
+.bg-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-ambient .blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  will-change: transform;
+}
+.bg-ambient .blob-a {
+  width: 46vw;
+  height: 46vw;
+  left: -10vw;
+  top: -12vw;
+  background: radial-gradient(circle at 30% 30%, #8b5cf6, transparent 65%);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+.bg-ambient .blob-b {
+  width: 40vw;
+  height: 40vw;
+  right: -12vw;
+  top: 30vh;
+  background: radial-gradient(circle at 60% 40%, #22d3ee, transparent 65%);
+  opacity: 0.18;
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+.bg-ambient .grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 70%);
+  mask-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 70%);
+}
+.bg-ambient .grid-faint {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.bg-ambient .vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgb(7 7 11 / 0.85) 100%);
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(18vw, 22vh) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(-22vw, 18vh) scale(0.9);
+  }
+}
+
+/* ---------- cursor ring ---------- */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 9999px;
+  border: 1px solid rgb(167 139 250 / 0.7);
+  pointer-events: none;
+  z-index: 100;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    margin 0.25s ease,
+    background 0.25s ease,
+    opacity 0.25s ease;
+  mix-blend-mode: difference;
+}
+.cursor-ring.is-hover {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgb(167 139 250 / 0.18);
+}
+.cursor-ring.is-hidden {
+  opacity: 0;
+}
+
+/* ---------- misc ---------- */
+.text-gradient {
+  background: linear-gradient(100deg, #fff 10%, #c4b5fd 45%, #67e8f9 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.card-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(380px circle at var(--sx, 50%) var(--sy, 50%), rgb(139 92 246 / 0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.card-spotlight:hover::before {
+  opacity: 1;
+}
+
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes bar-rise {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-ambient .blob,
+  .blink {
+    animation: none;
+  }
+  .cursor-ring {
+    display: none;
+  }
+}

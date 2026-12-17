@@ -1,0 +1,16 @@
+node_modules
+dist
+*.log
+
+# Vercel (local link + access token)
+.vercel
+.env
+.env*
+
+# personal working files (not part of the site)
+/portfolio/
+/info.txt
+/prompts.txt
+/photo.jpeg
+/SK Harshavardhan – Resume.pdf
+*.tsbuildinfo

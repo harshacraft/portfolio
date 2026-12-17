@@ -1,0 +1,10 @@
+# only the site source goes to Vercel (leading / = top-level only, so public/ copies still upload)
+/portfolio/
+node_modules/
+/dist/
+/info.txt
+/prompts.txt
+/photo.jpeg
+/SK Harshavardhan – Resume.pdf
+*.log
+.env*
