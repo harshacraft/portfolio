@@ -7,9 +7,9 @@
   --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --color-bg: #f8fafc;
+  --color-bg: #eaf1fb;
   --color-surface: #ffffff;
-  --color-surface-2: #f1f5f9;
+  --color-surface-2: #f3f7fd;
   --color-line: rgb(15 23 42 / 0.1);
   --color-line-strong: rgb(15 23 42 / 0.18);
   --color-ink: #0f172a;
@@ -60,7 +60,7 @@ body {
 .bg-ambient .blob {
   position: absolute;
   border-radius: 9999px;
-  opacity: 0.22;
+  opacity: 0.28;
   will-change: transform;
   transform: translateZ(0);
 }
@@ -103,7 +103,7 @@ body {
 .bg-ambient .vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 45%, rgb(248 250 252 / 0.75) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgb(234 241 251 / 0.75) 100%);
 }
 
 @keyframes drift-a {
