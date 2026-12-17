@@ -18,11 +18,11 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative z-10 px-3 py-24 md:px-5 md:py-32">
-      <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col items-center justify-center overflow-hidden rounded-[32px] border border-line bg-[#0a0a10] px-5 py-20 text-center">
+      <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col items-center justify-center overflow-hidden rounded-[32px] border border-line bg-[#0d0a26] px-5 py-20 text-center">
         {/* fewer cells than the source (perf); left/top re-centre the smaller skewed grid in the card */}
         <Boxes rowCount={44} colCount={30} className="top-[68%] left-[71%]" />
         {/* fade the grid toward the centre so text stays readable; pointer-events off so boxes still react */}
-        <div className="pointer-events-none absolute inset-0 z-20 bg-[#0a0a10] [mask-image:radial-gradient(ellipse_at_center,white_15%,transparent_75%)]" />
+        <div className="pointer-events-none absolute inset-0 z-20 bg-[#0d0a26] [mask-image:radial-gradient(ellipse_at_center,white_15%,transparent_75%)]" />
 
         <div className="pointer-events-none relative z-30 flex flex-col items-center">
           <Reveal>

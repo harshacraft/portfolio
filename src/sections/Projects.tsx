@@ -5,7 +5,7 @@ import { EarthMock, MackMock, VelMock } from './ProjectMocks'
 
 const mocks = { earth: EarthMock, vel: VelMock, mack: MackMock }
 const accents = {
-  earth: 'from-cyan-500/20',
+  earth: 'from-fuchsia-500/20',
   vel: 'from-amber-500/20',
   mack: 'from-pink-500/20',
 }

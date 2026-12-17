@@ -19,7 +19,7 @@ export default function Ribbon() {
           letterSpacing={3}
           uppercase
           ribbon
-          ribbonColor="#7c3aed"
+          ribbonColor="#4f46e5"
           ribbonWidth={58}
           edgeFade={0}
           draggable

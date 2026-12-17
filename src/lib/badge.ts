@@ -24,8 +24,8 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 function baseCard(ctx: CanvasRenderingContext2D) {
   const g = ctx.createLinearGradient(0, 0, W, H)
-  g.addColorStop(0, '#15121f')
-  g.addColorStop(1, '#09090e')
+  g.addColorStop(0, '#1a1440')
+  g.addColorStop(1, '#0b0820')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, W, H)
   // dot texture
@@ -33,8 +33,8 @@ function baseCard(ctx: CanvasRenderingContext2D) {
   for (let y = 24; y < H; y += 32) for (let x = 24; x < W; x += 32) ctx.fillRect(x, y, 3, 3)
   // glow
   const r = ctx.createRadialGradient(W * 0.85, H * 0.1, 0, W * 0.85, H * 0.1, 700)
-  r.addColorStop(0, 'rgba(139,92,246,0.45)')
-  r.addColorStop(1, 'rgba(139,92,246,0)')
+  r.addColorStop(0, 'rgba(129,140,248,0.45)')
+  r.addColorStop(1, 'rgba(129,140,248,0)')
   ctx.fillStyle = r
   ctx.fillRect(0, 0, W, H)
 }
@@ -67,7 +67,7 @@ export async function makeBadge() {
   c.font = '500 26px "JetBrains Mono Variable", monospace'
   c.fillText('PORTFOLIO · ACCESS PASS', 80, 250)
   c.textAlign = 'right'
-  c.fillStyle = '#a78bfa'
+  c.fillStyle = '#a5b4fc'
   c.fillText('2027', W - 80, 250)
   c.textAlign = 'left'
 
@@ -107,16 +107,16 @@ export async function makeBadge() {
 
   // roles
   c.font = '500 32px "Inter Variable", sans-serif'
-  c.fillStyle = '#c4b5fd'
+  c.fillStyle = '#c7d2fe'
   c.fillText(profile.roles.join('  ·  '), 80, 1210)
 
   // footer strip
   const strip = c.createLinearGradient(0, 0, W, 0)
-  strip.addColorStop(0, '#8b5cf6')
-  strip.addColorStop(1, '#22d3ee')
+  strip.addColorStop(0, '#818cf8')
+  strip.addColorStop(1, '#e879f9')
   c.fillStyle = strip
   c.fillRect(0, H - 150, W, 150)
-  c.fillStyle = '#0b0b10'
+  c.fillStyle = '#0b0820'
   c.font = '600 30px "JetBrains Mono Variable", monospace'
   c.fillText(`${education.degree.split(' (')[0].toUpperCase()}`, 80, H - 85)
   c.font = '500 26px "JetBrains Mono Variable", monospace'
@@ -146,7 +146,7 @@ export async function makeBadge() {
   ]
   lines.forEach(([tag, val], i) => {
     const y = 1150 + i * 58
-    k.fillStyle = '#a78bfa'
+    k.fillStyle = '#a5b4fc'
     k.fillText(tag.padEnd(5, ' '), 80, y)
     k.fillStyle = 'rgba(255,255,255,0.85)'
     k.fillText(val, 200, y)
@@ -166,7 +166,7 @@ export async function makeBadge() {
   s.width = Math.ceil(lw * 2)
   s.height = 120
   const sc = s.getContext('2d')!
-  sc.fillStyle = '#7c3aed'
+  sc.fillStyle = '#4f46e5'
   sc.fillRect(0, 0, s.width, s.height)
   sc.fillStyle = 'rgba(255,255,255,0.92)'
   sc.font = strapFont
