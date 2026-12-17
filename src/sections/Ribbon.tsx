@@ -13,7 +13,7 @@ export default function Ribbon() {
           tilt={-4}
           cross
           crossAngle={9}
-          crossColor="#16161e"
+          crossColor="#1e1b4b"
           fontSize={30}
           fontWeight={700}
           letterSpacing={3}

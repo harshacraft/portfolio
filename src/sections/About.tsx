@@ -27,7 +27,7 @@ export default function About() {
             intro
             showUserInfo
             enableMobileTilt={false}
-            theme="dark"
+            theme="light"
             onContactClick={() => scrollToId('contact')}
           />
         </Reveal>

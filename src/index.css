@@ -7,22 +7,22 @@
   --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --color-bg: #0b0820;
-  --color-surface: #141033;
-  --color-surface-2: #1c1742;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.16);
-  --color-ink: #eeedf7;
-  --color-muted: #9b97bb;
-  --color-accent: #818cf8;
-  --color-accent-soft: #a5b4fc;
-  --color-accent-2: #e879f9;
+  --color-bg: #f6f5fc;
+  --color-surface: #ffffff;
+  --color-surface-2: #eeecfa;
+  --color-line: rgb(30 27 75 / 0.1);
+  --color-line-strong: rgb(30 27 75 / 0.18);
+  --color-ink: #1e1b4b;
+  --color-muted: #5b5876;
+  --color-accent: #6366f1;
+  --color-accent-soft: #4f46e5;
+  --color-accent-2: #c026d3;
 }
 
 html {
   background: var(--color-bg);
   color: var(--color-ink);
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -34,8 +34,8 @@ body {
 }
 
 ::selection {
-  background: rgb(129 140 248 / 0.45);
-  color: #fff;
+  background: rgb(99 102 241 / 0.22);
+  color: var(--color-ink);
 }
 
 /* in the base layer so utilities like outline-none can still override it */
@@ -60,7 +60,7 @@ body {
 .bg-ambient .blob {
   position: absolute;
   border-radius: 9999px;
-  opacity: 0.32;
+  opacity: 0.22;
   will-change: transform;
   transform: translateZ(0);
 }
@@ -84,7 +84,7 @@ body {
 .bg-ambient .grid-faint {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(30 27 75 / 0.07) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 /* cursor glow: one element moved with transform (cheap), instead of a full-screen mask repaint */
@@ -103,7 +103,7 @@ body {
 .bg-ambient .vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgb(11 8 32 / 0.85) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgb(246 245 252 / 0.75) 100%);
 }
 
 @keyframes drift-a {
@@ -126,7 +126,7 @@ body {
   height: 34px;
   margin: -17px 0 0 -17px;
   border-radius: 9999px;
-  border: 1px solid rgb(165 180 252 / 0.7);
+  border: 1px solid rgb(79 70 229 / 0.55);
   pointer-events: none;
   z-index: 100;
   will-change: transform;
@@ -138,7 +138,7 @@ body {
 /* grow with `scale` (composited) instead of width/height/margin (layout) */
 .cursor-ring.is-hover {
   scale: 1.9;
-  background: rgb(165 180 252 / 0.14);
+  background: rgb(99 102 241 / 0.1);
 }
 .cursor-ring.is-hidden {
   opacity: 0;
@@ -146,7 +146,7 @@ body {
 
 /* ---------- misc ---------- */
 .text-gradient {
-  background: linear-gradient(100deg, #fff 10%, #c7d2fe 45%, #f0abfc 90%);
+  background: linear-gradient(100deg, #1e1b4b 5%, #4f46e5 50%, #c026d3 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -204,4 +204,18 @@ body {
   .bg-ambient .spot {
     display: none;
   }
+}
+/* Dark "screens" (project mock-ups, terminal) keep dark tokens inside a light page */
+.theme-dark {
+  --color-bg: #0b0820;
+  --color-surface: #141033;
+  --color-surface-2: #1c1742;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-ink: #eeedf7;
+  --color-muted: #9b97bb;
+  --color-accent: #818cf8;
+  --color-accent-soft: #a5b4fc;
+  --color-accent-2: #e879f9;
+  color: var(--color-ink);
 }

@@ -30,7 +30,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-muted"
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-ink/[0.03] px-3.5 py-1.5 font-mono text-xs text-muted"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400" style={{ animation: 'pulse-dot 1.6s ease-in-out infinite' }} />
@@ -41,7 +41,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
 
           <h1 className="font-display text-[13vw] leading-[0.92] font-bold tracking-tight sm:text-7xl lg:text-[5.6rem]">
             <span className="block text-muted/80">
-              <DecryptedText text="SK" animateOn="view" sequential speed={70} scrambleColor="#a5b4fc" />
+              <DecryptedText text="SK" animateOn="view" sequential speed={70} scrambleColor="#6366f1" />
             </span>
             <span className="text-gradient block" aria-label={profile.firstName}>
               <DecryptedText
@@ -52,7 +52,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
                 speed={45}
                 hoverRadius={110}
                 maxIterations={8}
-                scrambleColor="#f0abfc"
+                scrambleColor="#c026d3"
               />
             </span>
           </h1>
@@ -86,7 +86,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
             <Magnetic>
               <button
                 onClick={() => scrollToId('projects')}
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-bg transition hover:bg-white"
+                className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-bg transition hover:bg-accent-soft"
               >
                 View my work
                 <Icon icon={ArrowUpRight01Icon} size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -96,7 +96,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
               <a
                 href={profile.resume}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.03] px-6 py-3 text-sm font-semibold text-ink transition hover:border-accent-soft hover:bg-accent/10"
+                className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-ink/[0.03] px-6 py-3 text-sm font-semibold text-ink transition hover:border-accent-soft hover:bg-accent/10"
               >
                 <Icon icon={Download04Icon} size={16} />
                 Resume
@@ -114,7 +114,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
                     target={s.href.startsWith('http') ? '_blank' : undefined}
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="grid h-11 w-11 place-items-center rounded-full text-muted transition hover:bg-white/5 hover:text-ink"
+                    className="grid h-11 w-11 place-items-center rounded-full text-muted transition hover:bg-ink/5 hover:text-ink"
                   >
                     <Icon icon={s.icon} size={20} />
                   </a>

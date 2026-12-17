@@ -18,11 +18,11 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative z-10 px-3 py-24 md:px-5 md:py-32">
-      <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col items-center justify-center overflow-hidden rounded-[32px] border border-line bg-[#0d0a26] px-5 py-20 text-center">
+      <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col items-center justify-center overflow-hidden rounded-[32px] border border-line bg-surface px-5 py-20 text-center">
         {/* fewer cells than the source (perf); left/top re-centre the smaller skewed grid in the card */}
         <Boxes rowCount={44} colCount={30} className="top-[68%] left-[71%]" />
         {/* fade the grid toward the centre so text stays readable; pointer-events off so boxes still react */}
-        <div className="pointer-events-none absolute inset-0 z-20 bg-[#0d0a26] [mask-image:radial-gradient(ellipse_at_center,white_15%,transparent_75%)]" />
+        <div className="pointer-events-none absolute inset-0 z-20 bg-surface [mask-image:radial-gradient(ellipse_at_center,white_15%,transparent_75%)]" />
 
         <div className="pointer-events-none relative z-30 flex flex-col items-center">
           <Reveal>
@@ -47,7 +47,7 @@ export default function Contact() {
               <Magnetic>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-bg transition hover:bg-white"
+                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-bg transition hover:bg-accent-soft"
                 >
                   {profile.email}
                   <Icon icon={ArrowUpRight01Icon} size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -56,7 +56,7 @@ export default function Contact() {
               <Magnetic>
                 <button
                   onClick={copy}
-                  className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.04] px-5 py-3.5 text-sm font-medium text-ink transition hover:border-accent-soft"
+                  className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-ink/[0.04] px-5 py-3.5 text-sm font-medium text-ink transition hover:border-accent-soft"
                   aria-live="polite"
                 >
                   <Icon icon={copied ? Tick02Icon : Copy01Icon} size={16} className={copied ? 'text-emerald-400' : ''} />
@@ -77,7 +77,7 @@ export default function Contact() {
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted transition hover:bg-white/5 hover:text-ink"
+                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted transition hover:bg-ink/5 hover:text-ink"
                 >
                   <Icon icon={s.icon} size={17} /> {s.label}
                 </a>
@@ -85,7 +85,7 @@ export default function Contact() {
               <a
                 href={profile.resume}
                 download
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted transition hover:bg-white/5 hover:text-ink"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted transition hover:bg-ink/5 hover:text-ink"
               >
                 <Icon icon={Download04Icon} size={17} /> Resume
               </a>

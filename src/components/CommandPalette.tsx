@@ -109,7 +109,7 @@ export default function CommandPalette({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[60] flex items-start justify-center bg-black/60 px-4 pt-[14vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-start justify-center bg-indigo-950/25 px-4 pt-[14vh] backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -124,7 +124,7 @@ export default function CommandPalette({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-line-strong bg-surface/95 shadow-2xl shadow-black/60 backdrop-blur-xl"
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-line-strong bg-surface/95 shadow-2xl shadow-indigo-900/20 backdrop-blur-xl"
           >
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Icon icon={Search01Icon} size={18} className="text-muted" />

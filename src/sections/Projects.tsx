@@ -13,7 +13,7 @@ const accents = {
 function ProjectCard({ p, i }: { p: Project; i: number }) {
   const Mock = mocks[p.id]
   return (
-    <TiltCard max={4} className="rounded-[28px] border border-line bg-surface shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.8)]">
+    <TiltCard max={4} className="rounded-[28px] border border-line bg-surface shadow-[0_-20px_60px_-24px_rgba(30,27,75,0.25)]">
       <div className={`absolute inset-0 -z-10 rounded-[28px] bg-gradient-to-br ${accents[p.id]} via-transparent to-transparent`} />
       <div className="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
         <div>
@@ -24,7 +24,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
           </div>
           <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink md:text-5xl">{p.name}</h3>
           <p className="mt-4 leading-relaxed text-muted">{p.description}</p>
-          <div className="mt-5 rounded-2xl border border-line bg-white/[0.02] p-4">
+          <div className="mt-5 rounded-2xl border border-line bg-ink/[0.03] p-4">
             <p className="font-mono text-[11px] tracking-wider text-accent-soft uppercase">My contribution</p>
             <p className="mt-1.5 text-sm leading-relaxed text-ink/85">{p.contribution}</p>
           </div>
@@ -40,7 +40,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
                   href={p.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-bg transition hover:bg-white"
+                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-bg transition hover:bg-accent-soft"
                 >
                   Visit {p.liveLabel}
                   <Icon icon={ArrowUpRight01Icon} size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

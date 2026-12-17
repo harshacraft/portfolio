@@ -35,7 +35,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
       <header className="fixed inset-x-0 top-3 z-40 flex justify-center px-3">
         <nav
           className={`flex w-full max-w-5xl items-center justify-between gap-2 rounded-full border px-2 py-2 transition-all duration-500 ${
-            scrolled ? 'border-line bg-bg/70 shadow-lg shadow-black/30 backdrop-blur-xl' : 'border-transparent bg-transparent'
+            scrolled ? 'border-line bg-bg/70 shadow-lg shadow-indigo-900/10 backdrop-blur-xl' : 'border-transparent bg-transparent'
           }`}
         >
           <button
@@ -59,7 +59,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
                   {active === s.id && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
+                      className="absolute inset-0 -z-10 rounded-full bg-ink/[0.06]"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -80,7 +80,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
             <a
               href={profile.resume}
               download
-              className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg transition hover:bg-white"
+              className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg transition hover:bg-accent-soft"
             >
               Resume
             </a>
