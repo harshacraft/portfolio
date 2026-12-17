@@ -1,4 +1,4 @@
-﻿import {
+import {
   SiArduino,
   SiChartdotjs,
   SiClaude,
@@ -63,7 +63,9 @@ export default function Skills() {
 
       {/* marquee rows */}
       <Reveal>
-        <div className="space-y-8 text-muted">
+        {/* Edge fades are static gradient overlays instead of the loop's mask-image:
+            a mask over a moving track gets re-composited every frame. */}
+        <div className="relative space-y-8 text-muted">
           <LogoLoop
             logos={web}
             speed={60}
@@ -74,6 +76,7 @@ export default function Skills() {
             scaleOnHover
             labels="hover"
             scrollBoost={0.5}
+            fadeOut={false}
             ariaLabel="Web development stack"
           />
           <LogoLoop
@@ -86,8 +89,11 @@ export default function Skills() {
             scaleOnHover
             labels="hover"
             scrollBoost={0.5}
+            fadeOut={false}
             ariaLabel="Data, design and tools"
           />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 !m-0 w-16 bg-gradient-to-r from-bg to-transparent md:w-40" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 !m-0 w-16 bg-gradient-to-l from-bg to-transparent md:w-40" />
         </div>
       </Reveal>
 
@@ -96,7 +102,7 @@ export default function Skills() {
         {/* min-w-0 + overflow-hidden: the loop sizes itself from its container, so the grid
             column must not grow to fit the loop's track (that caused a runaway resize loop) */}
         <Reveal className="min-w-0">
-          <div className="relative w-full overflow-hidden rounded-3xl border border-line bg-surface/50 py-10 text-ink/80 backdrop-blur">
+          <div className="relative w-full overflow-hidden rounded-3xl border border-line bg-surface/85 py-10 text-ink/80">
             <LogoLoop
               logos={orbitLogos}
               layout="orbit"
@@ -106,7 +112,6 @@ export default function Skills() {
               gap={56}
               magnify={0.4}
               labels="hover"
-              muted={0.35}
               fadeOut={false}
               ariaLabel="Core technologies orbit"
             />
@@ -117,7 +122,7 @@ export default function Skills() {
         <div className="grid gap-4 sm:grid-cols-2">
           {skillGroups.map((g, i) => (
             <Reveal key={g.title} delay={0.06 * i}>
-              <div className="h-full rounded-2xl border border-line bg-surface/60 p-5 backdrop-blur transition hover:border-accent/40">
+              <div className="h-full rounded-2xl border border-line bg-surface/90 p-5 transition hover:border-accent/40">
                 <h3 className="font-mono text-xs tracking-wider text-accent-soft uppercase">{g.title}</h3>
                 <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-ink/90">
                   {g.items.map(it => (

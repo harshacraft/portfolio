@@ -698,7 +698,8 @@ const stepSimulation = (sim, dt, physics, time) => {
 
   let energy = body.velocity.lengthSq() + body.angular.lengthSq() * 0.3;
   for (let i = 1; i < JOINTS; i++) energy += velocities[i].lengthSq() * 0.05;
-  sim.calm = energy < 2e-4 ? sim.calm + dt : 0;
+  // source threshold 2e-4: residual strap jitter kept it awake forever; 3e-3 is still visually still
+  sim.calm = energy < 3e-3 ? sim.calm + dt : 0;
 };
 
 const Lanyard = ({
@@ -936,8 +937,20 @@ const Lanyard = ({
       sim.previous[0].copy(sim.anchor);
     };
 
+    let lastSettings = null;
+    let lastView = '';
     const apply = () => {
       const s = settingsRef.current;
+      // Added: this runs after every parent re-render. Bail out when no prop or
+      // size actually changed, otherwise start() resets `calm` and the card never rests.
+      const viewKey = `${view.width}x${view.height}`;
+      if (
+        lastSettings &&
+        viewKey === lastView &&
+        Object.keys(s).every(k => s[k] === lastSettings[k])
+      ) return;
+      lastSettings = { ...s };
+      lastView = viewKey;
       const layoutKey = `${s.orientation}|${s.cornerRadius}`;
       if (layoutKey !== applied.layoutKey) {
         layout = cardLayout(s.orientation, s.cornerRadius);
@@ -1246,7 +1259,8 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      // capped at 1.5 (source: 2) — near-identical sharpness, ~44% fewer pixels to shade on HiDPI screens
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(view.width, view.height, false);
       apply();
       render();

@@ -30,7 +30,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-muted backdrop-blur"
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-muted"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400" style={{ animation: 'pulse-dot 1.6s ease-in-out infinite' }} />
@@ -96,7 +96,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
               <a
                 href={profile.resume}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.03] px-6 py-3 text-sm font-semibold text-ink backdrop-blur transition hover:border-accent-soft hover:bg-accent/10"
+                className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.03] px-6 py-3 text-sm font-semibold text-ink transition hover:border-accent-soft hover:bg-accent/10"
               >
                 <Icon icon={Download04Icon} size={16} />
                 Resume
@@ -158,7 +158,7 @@ export default function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
                 metal="silver"
                 size={0.56}
                 strapLength={0.42}
-                breeze={0.35}
+                breeze={0} // no idle wind: once it settles the card stops rendering until touched
                 cornerRadius={0.35}
               />
           </Suspense>

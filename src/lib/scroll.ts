@@ -4,7 +4,8 @@ let lenis: Lenis | null = null
 
 export function startSmoothScroll() {
   if (lenis || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
-  lenis = new Lenis({ duration: 1.15, smoothWheel: true })
+  // lerp-based easing: glides like duration-based scrolling but tracks the wheel without lag
+  lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.4 })
   let raf = 0
   const loop = (t: number) => {
     lenis?.raf(t)
@@ -21,7 +22,12 @@ export function startSmoothScroll() {
 export function scrollToId(id: string) {
   const el = document.getElementById(id)
   if (!el) return
-  if (lenis) lenis.scrollTo(el, { offset: id === 'home' ? 0 : -72 })
+  if (lenis)
+    lenis.scrollTo(el, {
+      offset: id === 'home' ? 0 : -72,
+      duration: 1.4,
+      easing: t => 1 - Math.pow(1 - t, 4), // ease-out quart
+    })
   else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 

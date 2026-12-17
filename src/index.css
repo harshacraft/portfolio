@@ -55,43 +55,50 @@ body {
   pointer-events: none;
   overflow: hidden;
 }
+/* Glows are soft radial gradients (no blur filter) and only ever move via transform,
+   so the GPU composites them without repainting. */
 .bg-ambient .blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.35;
+  opacity: 0.32;
   will-change: transform;
+  transform: translateZ(0);
 }
 .bg-ambient .blob-a {
-  width: 46vw;
-  height: 46vw;
-  left: -10vw;
-  top: -12vw;
-  background: radial-gradient(circle at 30% 30%, #8b5cf6, transparent 65%);
-  animation: drift-a 22s ease-in-out infinite alternate;
+  width: 70vw;
+  height: 70vw;
+  left: -22vw;
+  top: -26vw;
+  background: radial-gradient(circle, rgb(139 92 246 / 0.9) 0%, rgb(139 92 246 / 0.25) 35%, transparent 68%);
+  animation: drift-a 26s ease-in-out infinite alternate;
 }
 .bg-ambient .blob-b {
-  width: 40vw;
-  height: 40vw;
-  right: -12vw;
-  top: 30vh;
-  background: radial-gradient(circle at 60% 40%, #22d3ee, transparent 65%);
-  opacity: 0.18;
-  animation: drift-b 26s ease-in-out infinite alternate;
-}
-.bg-ambient .grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.11) 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 70%);
-  mask-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 70%);
+  width: 60vw;
+  height: 60vw;
+  right: -24vw;
+  top: 22vh;
+  background: radial-gradient(circle, rgb(34 211 238 / 0.7) 0%, rgb(34 211 238 / 0.18) 35%, transparent 68%);
+  opacity: 0.2;
+  animation: drift-b 30s ease-in-out infinite alternate;
 }
 .bg-ambient .grid-faint {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+/* cursor glow: one element moved with transform (cheap), instead of a full-screen mask repaint */
+.bg-ambient .spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(139 92 246 / 0.13) 0%, rgb(139 92 246 / 0.04) 40%, transparent 70%);
+  will-change: transform;
+  transform: translate3d(-1000px, -1000px, 0);
 }
 .bg-ambient .vignette {
   position: absolute;
@@ -101,12 +108,12 @@ body {
 
 @keyframes drift-a {
   to {
-    transform: translate(18vw, 22vh) scale(1.15);
+    transform: translate3d(16vw, 20vh, 0) scale(1.12);
   }
 }
 @keyframes drift-b {
   to {
-    transform: translate(-22vw, 18vh) scale(0.9);
+    transform: translate3d(-20vw, 16vh, 0) scale(0.92);
   }
 }
 
@@ -122,19 +129,16 @@ body {
   border: 1px solid rgb(167 139 250 / 0.7);
   pointer-events: none;
   z-index: 100;
+  will-change: transform;
   transition:
-    width 0.25s ease,
-    height 0.25s ease,
-    margin 0.25s ease,
+    scale 0.25s ease,
     background 0.25s ease,
     opacity 0.25s ease;
-  mix-blend-mode: difference;
 }
+/* grow with `scale` (composited) instead of width/height/margin (layout) */
 .cursor-ring.is-hover {
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  background: rgb(167 139 250 / 0.18);
+  scale: 1.9;
+  background: rgb(167 139 250 / 0.14);
 }
 .cursor-ring.is-hidden {
   opacity: 0;
@@ -196,7 +200,8 @@ body {
   .blink {
     animation: none;
   }
-  .cursor-ring {
+  .cursor-ring,
+  .bg-ambient .spot {
     display: none;
   }
 }

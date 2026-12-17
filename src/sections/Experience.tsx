@@ -61,7 +61,7 @@ export default function Experience() {
         <div className="grid gap-4 md:grid-cols-3">
           {certifications.map((c, i) => (
             <Reveal key={c.name} delay={0.07 * i}>
-              <TiltCard max={8} className="h-full rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur">
+              <TiltCard max={8} className="h-full rounded-2xl border border-line bg-surface/90 p-6">
                 <div className="flex items-start justify-between">
                   <div className="grid h-11 w-11 place-items-center rounded-xl bg-accent/15 text-accent-soft">
                     <Icon icon={Award01Icon} size={22} />

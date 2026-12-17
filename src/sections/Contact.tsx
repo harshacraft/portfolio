@@ -37,7 +37,7 @@ export default function Contact() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mx-auto mt-6 max-w-xl text-muted">
-              I'm looking for internship and entry-level roles in web development, UI/UX and data. My inbox is open —
+              I'm looking for internship and entry-level roles in web development, UI/UX and data science / analytics. My inbox is open —
               I reply fast.
             </p>
           </Reveal>
@@ -56,7 +56,7 @@ export default function Contact() {
               <Magnetic>
                 <button
                   onClick={copy}
-                  className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.04] px-5 py-3.5 text-sm font-medium text-ink backdrop-blur transition hover:border-accent-soft"
+                  className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.04] px-5 py-3.5 text-sm font-medium text-ink transition hover:border-accent-soft"
                   aria-live="polite"
                 >
                   <Icon icon={copied ? Tick02Icon : Copy01Icon} size={16} className={copied ? 'text-emerald-400' : ''} />

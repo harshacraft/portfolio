@@ -20,10 +20,11 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      // opacity + transform only: both run on the compositor, no repaint
+      initial={reduce ? false : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -110,39 +111,66 @@ export function Chip({ children, className }: { children: ReactNode; className?:
   )
 }
 
-/** Card that tilts in 3D toward the cursor and shows a spotlight */
+/**
+ * Card that tilts in 3D toward the cursor with a spotlight.
+ * Everything animates through transforms/opacity (motion values), so moving the
+ * mouse never repaints the card. Rect is cached on enter instead of read per move.
+ */
 export function TiltCard({ children, className, max = 7 }: { children: ReactNode; className?: string; max?: number }) {
   const ref = useRef<HTMLDivElement>(null)
+  const rect = useRef<DOMRect | null>(null)
   const rx = useMotionValue(0)
   const ry = useMotionValue(0)
-  const srx = useSpring(rx, { stiffness: 180, damping: 18 })
-  const sry = useSpring(ry, { stiffness: 180, damping: 18 })
+  const gx = useMotionValue(0)
+  const gy = useMotionValue(0)
+  const glow = useMotionValue(0)
+  const srx = useSpring(rx, { stiffness: 160, damping: 20 })
+  const sry = useSpring(ry, { stiffness: 160, damping: 20 })
+  const sglow = useSpring(glow, { stiffness: 200, damping: 30 })
   const reduce = useReducedMotion()
+  const onEnter = () => {
+    rect.current = ref.current!.getBoundingClientRect()
+    glow.set(1)
+  }
   const onMove = (e: RPointerEvent) => {
-    const el = ref.current!
-    const r = el.getBoundingClientRect()
-    const px = (e.clientX - r.left) / r.width
-    const py = (e.clientY - r.top) / r.height
-    el.style.setProperty('--sx', `${px * 100}%`)
-    el.style.setProperty('--sy', `${py * 100}%`)
+    const r = rect.current ?? (rect.current = ref.current!.getBoundingClientRect())
+    const lx = e.clientX - r.left
+    const ly = e.clientY - r.top
+    gx.set(lx - 190)
+    gy.set(ly - 190)
     if (reduce || e.pointerType !== 'mouse') return
-    ry.set((px - 0.5) * max * 2)
-    rx.set(-(py - 0.5) * max * 2)
+    ry.set((lx / r.width - 0.5) * max * 2)
+    rx.set(-(ly / r.height - 0.5) * max * 2)
   }
   const reset = () => {
+    rect.current = null
     rx.set(0)
     ry.set(0)
+    glow.set(0)
   }
   return (
     <div style={{ perspective: 1200 }}>
       <motion.div
         ref={ref}
+        onPointerEnter={onEnter}
         onPointerMove={onMove}
         onPointerLeave={reset}
         style={{ rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' }}
-        className={cn('card-spotlight', className)}
+        className={cn('relative isolate', className)}
       >
         {children}
+        {/* glow is clipped by its own wrapper; overflow-hidden on the card would flatten the 3D tilt */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+          <motion.div
+            className="absolute top-0 left-0 h-[380px] w-[380px] rounded-full"
+            style={{
+              x: gx,
+              y: gy,
+              opacity: sglow,
+              background: 'radial-gradient(circle, rgb(139 92 246 / 0.18), transparent 65%)',
+            }}
+          />
+        </div>
       </motion.div>
     </div>
   )

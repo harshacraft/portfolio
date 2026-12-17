@@ -47,7 +47,7 @@ export default function About() {
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={0.05 * i}>
-                <div className="rounded-2xl border border-line bg-surface/70 p-5 backdrop-blur transition hover:border-accent/40">
+                <div className="rounded-2xl border border-line bg-surface/90 p-5 transition hover:border-accent/40">
                   <div className="font-display text-3xl font-bold text-ink md:text-4xl">{s.value}</div>
                   <div className="mt-1 text-xs leading-snug text-muted">{s.label}</div>
                 </div>
@@ -57,7 +57,7 @@ export default function About() {
 
           {/* education */}
           <Reveal delay={0.1}>
-            <div className="mt-10 rounded-3xl border border-line bg-gradient-to-br from-surface-2/80 to-surface/60 p-6 backdrop-blur md:p-8">
+            <div className="mt-10 rounded-3xl border border-line bg-gradient-to-br from-surface-2 to-surface p-6 md:p-8">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-start gap-4">
                   <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent/15 text-accent-soft">
